@@ -1,0 +1,298 @@
+{
+  "info": {
+    "name": "Restaurant Backend - Core Entities",
+    "description": "Branch, Menu, and Order modules for the multi-branch restaurant backend. Requests are ordered so IDs chain automatically via collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "branchId", "value": "" },
+    { "key": "menuItemId", "value": "" },
+    { "key": "menuItemId2", "value": "" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Branches",
+      "item": [
+        {
+          "name": "Create Branch",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set('branchId', res.id);",
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/branches",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lekki Phase 1\",\n  \"address\": \"12 Admiralty Way, Lekki, Lagos\",\n  \"phone\": \"+2348012345678\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Branches",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/branches"
+          }
+        },
+        {
+          "name": "Get Branch By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/branches/{{branchId}}"
+          }
+        },
+        {
+          "name": "Update Branch",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/branches/{{branchId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lekki Phase 1 (Updated)\",\n  \"address\": \"12 Admiralty Way, Lekki, Lagos\",\n  \"phone\": \"+2348012345678\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate Branch",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/branches/{{branchId}}/status?status=INACTIVE"
+          }
+        },
+        {
+          "name": "Reactivate Branch",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/branches/{{branchId}}/status?status=ACTIVE"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Menu",
+      "item": [
+        {
+          "name": "Create Menu Item 1 (Jollof Rice)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set('menuItemId', res.id);",
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/menu",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jollof Rice\",\n  \"description\": \"Smoky party-style jollof with fried plantain\",\n  \"category\": \"Main\",\n  \"price\": 3500.00,\n  \"available\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Menu Item 2 (Chapman)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set('menuItemId2', res.id);",
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/menu",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Chapman\",\n  \"description\": \"Chilled house cocktail, non-alcoholic\",\n  \"category\": \"Drink\",\n  \"price\": 1500.00,\n  \"available\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Menu Items",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/menu"
+          }
+        },
+        {
+          "name": "Get Only Available Items",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/menu?onlyAvailable=true"
+          }
+        },
+        {
+          "name": "Get Menu Item By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/menu/{{menuItemId}}"
+          }
+        },
+        {
+          "name": "Update Menu Item",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/menu/{{menuItemId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jollof Rice (Large)\",\n  \"description\": \"Smoky party-style jollof with fried plantain\",\n  \"category\": \"Main\",\n  \"price\": 4000.00,\n  \"available\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Mark Item Unavailable",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/menu/{{menuItemId2}}/availability?available=false"
+          }
+        },
+        {
+          "name": "Mark Item Available Again",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/menu/{{menuItemId2}}/availability?available=true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set('orderId', res.id);",
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Total amount computed', () => pm.expect(res.totalAmount).to.not.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"branchId\": {{branchId}},\n  \"orderType\": \"DINE_IN\",\n  \"items\": [\n    { \"menuItemId\": {{menuItemId}}, \"quantity\": 2 },\n    { \"menuItemId\": {{menuItemId2}}, \"quantity\": 1 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Get Orders By Branch",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders?branchId={{branchId}}"
+          }
+        },
+        {
+          "name": "Get Orders By Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders?status=RECEIVED"
+          }
+        },
+        {
+          "name": "Get Order By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "Update Status -> PREPARING",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PREPARING\",\n  \"updatedBy\": \"kitchen-staff-1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Status -> READY",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"READY\",\n  \"updatedBy\": \"kitchen-staff-1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Status -> SERVED (DINE_IN order)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SERVED\",\n  \"updatedBy\": \"kitchen-staff-1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Invalid Transition (expect 400)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RECEIVED\",\n  \"updatedBy\": \"kitchen-staff-1\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
