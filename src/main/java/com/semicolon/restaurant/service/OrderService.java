@@ -9,7 +9,7 @@ import com.semicolon.restaurant.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.time.LocalDateTime;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -124,6 +124,7 @@ public class OrderService {
                 .previousStatus(current)
                 .newStatus(target)
                 .updatedBy(request.getUpdatedBy() != null ? request.getUpdatedBy() : "system")
+                .timestamp(LocalDateTime.now())
                 .build();
 
         order.setStatus(target);

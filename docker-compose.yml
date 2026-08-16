@@ -1,4 +1,3 @@
-version: "3.8"
 
 services:
   mysql:
@@ -9,7 +8,7 @@ services:
       MYSQL_DATABASE: restaurant_db
       MYSQL_ROOT_PASSWORD: password
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - restaurant-mysql-data:/var/lib/mysql
     healthcheck:
